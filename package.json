@@ -4,7 +4,13 @@
   "description": "initialize empty git repository",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "core": "tsx watch src/core/index.ts",
+    "gateway": "tsx watch src/gateway/index.ts ",
+    "build": "tsc",
+    "start:core": "node dist/core/index.js",
+    "start:gateway": "node dist/gateway/index.js",
+    "lint": "eslint src",
+    "format": "prettier --write src"
   },
   "repository": {
     "type": "git",
