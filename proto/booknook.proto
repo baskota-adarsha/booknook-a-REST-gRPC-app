@@ -1,0 +1,128 @@
+syntax = "proto3";
+
+package booknook;
+
+enum Role {
+
+ROLE_UNSPECIFIED=0;
+USER=1;
+ADMIN=2;
+}
+
+enum BookStatus {
+
+STATUS_UNSPECIFIED=0;
+WANT_TO_READ=1;
+READING=2;
+FINISHED=3;
+
+}
+
+
+message Empty {}
+message User {
+int32 id=1;
+string email=2;
+Role role=3;
+
+
+} 
+
+
+message UserList{
+
+
+    repeated User users=1;
+}
+
+message RegisterRequest {
+string email=1;
+string password=2;
+
+}
+
+message LoginRequest{
+
+string email=1;
+string password=2;
+
+}
+
+
+message LoginReply{
+
+string token=1;
+
+}
+
+message Book {
+
+int32 id=1;
+string name=2;
+string author=3;
+BookStatus status=4;
+int32 createdBy=5;
+string createdAt=6;
+
+}
+
+message BookId {
+
+int32 id=1;
+
+
+}
+
+message BookList {
+
+repeated Book books=1;
+
+
+}
+
+message ListBooksRequest{
+
+BookStatus status=1;
+
+
+}
+
+message CreateBookRequest{
+
+string title=1;
+string author=2;
+BookStatus status=3;
+}
+
+
+message UpdateBookRequest {
+  int32 id = 1;
+  string title = 2;
+  string author = 3;
+  BookStatus status = 4;
+}
+
+service AuthService {
+
+rpc Register(RegisterRequest ) returns (User);
+rpc Login(LoginRequest) returns (LoginReply);
+
+
+}
+
+service UserService{
+rpc Me(Empty) returns (User);
+rpc ListUsers(Empty) returns (UserList); 
+
+}
+
+service BookService{
+
+rpc CreateBook(CreateBookRequest) returns (Book);
+rpc GetBook(BookId) returns (Book); 
+rpc ListBooks(ListBooksRequest) returns (BookList);
+rpc UpdateBook(UpdateBookRequest) returns (Book);
+rpc DeleteBook(BookId) returns (Empty);
+
+}
+
